@@ -1,0 +1,41 @@
+header { background: #102744; color: #d7e9f8; padding: 22px 0; }
+header p { margin: 0; }
+.brand { color: white; font-weight: 800; letter-spacing: .12em; font-size: 1.4rem; }
+.container { width: min(1120px, 92%); margin: 0 auto; }
+.intro { margin: 38px 0 24px; }
+h1, h2 { margin: 0 0 8px; }
+.intro p { color: #55687d; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stats article, .inventory, .panel { background: white; border: 1px solid #dfe7ef; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px #17314d0b; }
+.stats h2 { font-size: .95rem; color: #55687d; }
+.stats strong { font-size: 2rem; }
+.inventory { margin: 24px 0; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 14px 12px; border-bottom: 1px solid #e6edf3; }
+th { color: #55687d; font-size: .85rem; }
+.status { border-radius: 20px; padding: 4px 10px; font-size: .85rem; }
+.online { color: #076f4a; background: #dcf8ea; }
+.offline { color: #a53131; background: #ffebeb; }
+.heading-row { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
+.form-grid, .filters { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; }
+.form-grid { margin-bottom: 24px; }
+.form-grid h2 { width: 100%; }
+.filters { margin: 20px 0; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+input, select { border: 1px solid #c9d6e2; border-radius: 6px; padding: 9px; color: #172a46; background: white; }
+button { border: 0; border-radius: 6px; padding: 10px 16px; background: #176bc2; color: white; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button.secondary { background: #e7eef6; color: #172a46; }
+.bars { display: grid; gap: 12px; }
+.bars p { text-transform: capitalize; margin: 0 0 6px; }
+.bar { display: flex; height: 16px; background: #e7eef6; border-radius: 8px; overflow: hidden; }
+.bar-online { background: #1d9e69; }
+.bar-offline { background: #d65b57; }
+.alert-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.alert-list li { padding: 16px; background: #f3f6fb; border-radius: 8px; overflow-wrap: anywhere; }
+.alert-list time { color: #55687d; font-size: .85rem; }
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login-form { width: min(420px, 100%); display: grid; gap: 16px; }
+.login-brand { color: #176bc2; }
+@media (max-width: 600px) { .stats { grid-template-columns: 1fr; } }

@@ -1,0 +1,70 @@
+from pathlib import Path
+import sys
+from uuid import NAMESPACE_URL, uuid5
+
+# Support the documented direct invocation from the project root.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.db import database, models
+from app.models import DeviceCreate
+from app.repositories.sqlalchemy_device_repository import SQLAlchemyDeviceRepository
+from app.services.device_service import DeviceService
+
+
+DEMO_DEVICES = (
+    ("Cisco-Core-Router-01", "router", "192.168.60.11", "online"),
+    ("Branch-Router-02", "router", "192.168.60.12", "offline"),
+    ("Office-Router-03", "router", "192.168.60.13", "online"),
+    ("Edge-Router-04", "router", "192.168.60.14", "online"),
+    ("Lab-Router-05", "router", "192.168.60.15", "offline"),
+    ("Cisco-Edge-Switch-01", "switch", "10.20.60.21", "online"),
+    ("Floor-Switch-02", "switch", "10.20.60.22", "online"),
+    ("Branch-Switch-03", "switch", "10.20.60.23", "offline"),
+    ("Lab-Switch-04", "switch", "10.20.60.24", "online"),
+    ("Access-Switch-05", "switch", "10.20.60.25", "online"),
+    ("App-Server-01", "server", "172.16.60.31", "online"),
+    ("Database-Server-02", "server", "172.16.60.32", "online"),
+    ("Backup-Server-03", "server", "172.16.60.33", "offline"),
+    ("File-Server-04", "server", "172.16.60.34", "online"),
+    ("Monitoring-Server-05", "server", "172.16.60.35", "online"),
+)
+
+
+def seed_devices(session: Session) -> tuple[int, int]:
+    existing = session.scalars(select(models.DeviceRow)).all()
+    names = {row.name for row in existing}
+    addresses = {row.ip_address for row in existing}
+    service = DeviceService(SQLAlchemyDeviceRepository(session))
+    inserted = skipped = 0
+    for name, device_type, ip_address, status in DEMO_DEVICES:
+        if name in names or ip_address in addresses:
+            print(f"Skipped {name}: name or IP address already exists.")
+            skipped += 1
+            continue
+        device = DeviceCreate(
+            device_id=str(uuid5(NAMESPACE_URL, f"netpulse-demo-device:{name}")),
+            name=name,
+            device_type=device_type,
+            ip_address=ip_address,
+            status=status,
+        )
+        service.register(device)
+        names.add(name)
+        addresses.add(ip_address)
+        inserted += 1
+    return inserted, skipped
+
+
+def main() -> None:
+    models.Base.metadata.create_all(bind=database.engine)
+    with database.SessionLocal.begin() as session:
+        inserted, skipped = seed_devices(session)
+    print(f"Inserted: {inserted}; skipped: {skipped}")
+
+
+if __name__ == "__main__":
+    main()

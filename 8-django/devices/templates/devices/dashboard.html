@@ -1,0 +1,13 @@
+{% extends 'devices/base.html' %}
+{% block title %}NetPulse Overview{% endblock %}
+{% block content %}
+<h1>Device overview</h1><p>Network inventory at a glance.</p>
+<div class="cards">
+<article>Total devices <strong>{{ total }}</strong></article>
+<article>Online <strong>{{ online }}</strong></article>
+<article>Offline <strong>{{ offline }}</strong></article>
+<article>Locations <strong>{{ locations }}</strong></article>
+</div>
+<a class="button" href="{% url 'device_list' %}">View devices</a>
+<a class="button" href="{% url 'admin:devices_device_add' %}">Add Device</a>
+{% endblock %}
